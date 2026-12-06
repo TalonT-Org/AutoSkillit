@@ -72,21 +72,20 @@ The harness writes that block (mode `0600`):
 |----------|-------|
 | `ANTHROPIC_BASE_URL` | `https://api.minimax.io/anthropic` |
 | `ANTHROPIC_AUTH_TOKEN` | `MINIMAX_API_KEY` |
-| `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_{SONNET,OPUS,HAIKU}_MODEL` | `MiniMax-M3[1m]` |
+| `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_{SONNET,OPUS,HAIKU}_MODEL` | `MiniMax-M4[1m]` |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | `1000000` |
 | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | `6` |
 
-The env model values carry `[1m]` so sessions resolved through them are sized at 1M;
-they differ from [MiniMax's current Claude Code guide](https://platform.minimax.io/docs/m-plan/claude-code),
-whose manual example uses `MiniMax-M3.1-Flash-Preview[1m]` and a 524,288 compact window
-(checked 2026-10-14). Six concurrent subagents
+The env model values carry `[1m]` so sessions resolved through them are sized at 1M,
+matching [MiniMax's current Claude Code guide](https://platform.minimax.io/docs/m-plan/claude-code);
+its manual example uses a 524,288 compact window instead (checked 2026-12-06). Six concurrent subagents
 covers `implement` (four children) and `resolve-review` (three to six); a spawn past the
 limit fails without retry.
 
 | Setting | Sessions it governs in E2E |
 |---|---|
 | `--model claude-sonnet-5-5` (the packaged `model.default: sonnet`) | Fleet food truck and `run_skill` workers, fresh and resumed; also the canary and in-session `sonnet` subagents, which inherit the parent's id. A recipe step's own `model:` replaces this default. Subagent windows are not in turn rows, so the gate does not observe them |
-| `ANTHROPIC_MODEL` | Contract-nudge resumes, which pass no `--model` and resolve to `MiniMax-M3[1m]`. Their single-envelope output records no turn row, so the gate does not observe it |
+| `ANTHROPIC_MODEL` | Contract-nudge resumes, which pass no `--model` and resolve to `MiniMax-M4[1m]`. Their single-envelope output records no turn row, so the gate does not observe it |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | In-session `haiku` subagents. AutoSkillit's `haiku` class passes `claude-haiku-5-5`, not the alias |
 | `ANTHROPIC_DEFAULT_OPUS_MODEL` | In-session `opus` subagents. AutoSkillit's `opus` class passes `claude-opus-5-5`, not the alias |
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | Provider fallback: AutoSkillit passes no bare `sonnet`, and `sonnet` subagents inherit the parent's id |
@@ -99,7 +98,7 @@ and `claude-haiku-5-5` at 1M without `[1m]`. Adding the suffix would only add th
 context-1m beta header. The pin preserves a configured suffix: `sonnet[1m]` would
 pass `claude-sonnet-5-5[1m]`, so the harness config drops the suffix itself.
 
-Claude Code does not recognize `MiniMax-M3`. For an unrecognized ID containing
+Claude Code does not recognize `MiniMax-M4`. For an unrecognized ID containing
 `[1m]`, it assumes a 1M window, as the
 [model-config docs](https://code.claude.com/docs/en/model-config) describe. The
 provider env values therefore keep `[1m]`.

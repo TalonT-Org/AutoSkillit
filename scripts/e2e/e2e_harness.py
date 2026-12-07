@@ -26,7 +26,7 @@ import e2e_catalog
 import e2e_sessions
 
 MINIMAX_BASE_URL = "https://api.minimax.io/anthropic"
-MINIMAX_MODEL = "MiniMax-M3[1m]"
+MINIMAX_MODEL = "MiniMax-M4[1m]"
 MINIMAX_COMPACT_WINDOW_TOKENS = "1000000"
 # tests/infra/test_e2e_harness.py asserts this --model value matches the effective config.
 FLEET_MODEL = "claude-sonnet-5-5"

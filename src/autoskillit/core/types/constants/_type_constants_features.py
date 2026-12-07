@@ -97,7 +97,7 @@ FEATURE_REGISTRY: dict[str, FeatureDef] = {
         lifecycle=FeatureLifecycle.EXPERIMENTAL,
         description=(
             "Provider routing — route recipe steps to a non-Anthropic LLM"
-            " provider (e.g. MiniMax M2.7-highspeed)"
+            " provider (e.g. MiniMax M4)"
         ),
         tool_tags=frozenset(),
         skill_categories=frozenset(),

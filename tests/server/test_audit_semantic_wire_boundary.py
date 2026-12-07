@@ -9,7 +9,8 @@ from typing import Any
 from unittest.mock import Mock
 
 import pytest
-from pydantic import ValidationError
+from fastmcp.exceptions import ValidationError
+from pydantic import ValidationError as PydanticValidationError
 
 import autoskillit.server as server
 from autoskillit.core import ArtifactRef, compute_bytes_hash
@@ -115,7 +116,9 @@ async def test_malformed_reference_rejected_at_boundary(
     with pytest.raises(ValidationError) as rejected:
         await _call_at_boundary(tool_name, arguments)
 
-    errors = rejected.value.errors()
+    cause = rejected.value.__cause__
+    assert isinstance(cause, PydanticValidationError)
+    errors = cause.errors()
     expected_field = "schema_version" if field == "schemaVersion" else field
     prefix = ("audited_plan_refs", 0) if position == "audited_plan_refs" else ("remediation_ref",)
     assert len(errors) == 1
